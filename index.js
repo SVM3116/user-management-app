@@ -135,21 +135,41 @@ app.patch("/user/:id",(req,res)=>{
   }
 });
 
-
-app.delete("/user/:id",(req,res)=>{
+app.get("/user/:id/delete",(req,res)=>{
   let {id}=req.params;
-  let q=`DELETE FROM user WHERE id='${id}'`;
+  let q=`SELECT * FROM user WHERE id='${id}'`;
   try{
         connection.query(q,(err,result)=>{
         if(err) throw(err);
-        if(result){
-          let q1=`SELECT * FROM USER`;
-          connection.query(q1,(err,users)=>{
-          if(err) throw(err);
-          // console.log(result);
-          res.render("show.ejs",{users});
+        // console.log(result);
+        let user=result[0];
+        res.render("delete.ejs",{user});
+      });
+  }
+  catch(err){
+      console.log(err);
+      res.send("Some error occured");
+  }
+});
+
+app.delete("/user/:id",(req,res)=>{
+  let {id}=req.params;
+  let {password : formPass, email: formemail}=req.body;
+  let q=`SELECT * FROM user WHERE id='${id}'`;
+  try{
+        connection.query(q,(err,result)=>{
+        if(err) throw(err);
+        let user=result[0]; 
+        if(formemail!=user.email && formPass!=user.password){
+          res.send("Invalid email or password");
+        }else{
+          let q2=`DELETE FROM user where id='${id}'`;
+          connection.query(q2,(err,result)=>{
+            if(err) throw(err);
+            res.redirect("/user");
           });
         }
+       
       });
   }
   catch(err){

@@ -1,4 +1,4 @@
-# User Management Application
+#   
 
 A full-stack web application for managing users built with Node.js, Express, and MySQL.
 
@@ -7,8 +7,9 @@ A full-stack web application for managing users built with Node.js, Express, and
 - **View Users** - Display all registered users
 - **Create User** - Add new users to the system
 - **Update User** - Edit user information with password verification
-- **Delete User** - Remove users from the database
+- **Delete User** - Remove users from the database (requires email and password verification)
 - **User Count** - Display total number of users on home page
+- **Security** - Password and email verification for sensitive operations
 
 ## Technologies Used
 
@@ -76,8 +77,9 @@ The application will be available at `http://localhost:8080`
 - `GET /user/new` - Form to create a new user
 - `POST /user` - Add a new user
 - `GET /user/:id/edit` - Edit user form
-- `PATCH /user/:id` - Update user information
-- `DELETE /user/:id` - Delete a user
+- `PATCH /user/:id` - Update user information (requires password verification)
+- `GET /user/:id/delete` - Delete confirmation form (requires email and password)
+- `DELETE /user/:id` - Delete a user (requires email and password verification)
 
 ## Author
 
